@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- Um Pequeno Cantinho de Paz | index.html (conteúdo) · style.css (aparência) · script.js (jardim, abas, paisagem) · audio.js (sons e músicas) -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>um pequeno cantinho para você</title>
+<meta name="theme-color" content="#D8CBE8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23B8A6CD'%3E%3Cellipse cx='32' cy='16' rx='6' ry='11'/%3E%3Cellipse cx='32' cy='48' rx='6' ry='11'/%3E%3Cellipse cx='16' cy='32' rx='11' ry='6'/%3E%3Cellipse cx='48' cy='32' rx='11' ry='6'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='6' fill='%23E8C468'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Nunito:wght@400;600&family=Caveat&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="motes" aria-hidden="true"></canvas>
+<button id="mo" class="pill" type="button" aria-pressed="false">animações: ligadas</button>
+
+<!-- 1. ABERTURA (flores das laterais são desenhadas pelo script.js) -->
+<section id="intro" aria-labelledby="t">
+  <div class="sun" aria-hidden="true"></div><div class="hills" aria-hidden="true"></div>
+  <div class="side l" aria-hidden="true"></div><div class="side r" aria-hidden="true"></div>
+  <div class="box">
+    <p class="hand">pode vir com calma</p>
+    <h1 id="t">um pequeno cantinho para você</h1>
+    <p class="sub">um lugarzinho para respirar, desacelerar e encontrar um pouco de paz</p>
+    <button id="enter" type="button">entrar no meu cantinho</button>
+  </div>
+</section>
+
+<main id="main" hidden>
+  <!-- 2. TEXTO PRINCIPAL (exatamente como escrito) -->
+  <section class="sec"><article class="card">
+    <span class="tape a"></span><span class="tape b"></span>
+    <p>sei que hoje foi um dia cansativo e talvez tudo o que você precise agora seja um pouquinho de tranquilidade</p>
+    <p>então preparei esse pequeno espaço para você esquecer um pouco da correria, respirar fundo e aproveitar alguns minutinhos de paz</p>
+    <p>queria muito poder passar um pouquinho dessa tranquilidade para você e fazer com que, mesmo que por alguns instantes, seu dia fique mais leve</p>
+    <p>não precisa fazer nada, nem pensar em nada por enquanto</p>
+    <p class="last">esse cantinho é só para você 🤍</p>
+  </article></section>
+
+  <!-- 3. JARDIM INTERATIVO -->
+  <section class="sec" aria-labelledby="gt">
+    <header><p class="hand">página 1 do diário</p><h2 id="gt">o jardim</h2><p class="hint">toque nas flores, devagar. algumas têm algo a dizer.</p></header>
+    <div id="garden" class="frame"></div>
+    <p id="gm" class="gm" role="status" aria-live="polite">&nbsp;</p>
+  </section>
+
+  <!-- 4. DESCANSO -->
+  <section class="sec" aria-labelledby="rt">
+    <header><p class="hand">página 2 do diário</p><h2 id="rt">um espaço para descansar</h2><p class="hint">escolha só o que fizer bem agora. nada começa sozinho.</p></header>
+    <div class="tabs" role="tablist" aria-label="experiências de descanso">
+      <button role="tab" aria-selected="true" aria-controls="p0" id="b0" type="button">sons da natureza</button>
+      <button role="tab" aria-selected="false" aria-controls="p1" id="b1" type="button" tabindex="-1">música tranquila</button>
+      <button role="tab" aria-selected="false" aria-controls="p2" id="b2" type="button" tabindex="-1">uma paisagem</button>
+    </div>
+    <div role="tabpanel" id="p0" aria-labelledby="b0"><ul id="sounds"></ul><p class="c"><button id="stopall" class="pill" type="button">silenciar tudo</button></p></div>
+    <div role="tabpanel" id="p1" aria-labelledby="b1" hidden>
+      <div class="player">
+        <canvas id="viz" width="600" height="120" aria-hidden="true"></canvas>
+        <p class="hand">tocando agora</p><h3 id="tn"></h3>
+        <div class="ctl"><button id="pv" type="button" class="pill">anterior</button><button id="pl" type="button" class="pill main" aria-pressed="false">tocar</button><button id="nx" type="button" class="pill">próxima</button></div>
+        <label class="vol">volume <input id="mv" type="range" min="0" max="100" value="55"></label>
+        <p class="hint">músicas instrumentais geradas ao vivo no seu aparelho, sem direitos autorais.</p>
+      </div>
+    </div>
+    <div role="tabpanel" id="p2" aria-labelledby="b2" hidden>
+      <div id="land" class="frame"></div><p class="c hand">um fim de tarde com cheiro de lavanda</p>
+    </div>
+  </section>
+  <footer class="c"><p class="hand">pode ficar o tempo que quiser.</p></footer>
+</main>
+<script src="audio.js"></script><script src="script.js"></script>
+</body>
+</html>
